@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AireCaribeColom | Crónica de la Feria de las Flores de Medellín</title>
+    <meta name="description" content="Explora la historia, la cultura y el impacto ambiental de la Feria de las Flores en Medellín. Un análisis editorial sobre la tradición silletera y la biodiversidad colombiana.">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="AireCaribeColom - Especial Feria de las Flores">
+    <meta property="og:description" content="Investigación y pedagogía sobre la tradición cultural más importante de Antioquia.">
+    <meta property="og:type" content="website">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Ibarra+Real+Nova:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #2d5a27; /* Verde bosque colombiano */
+            --secondary: #8b1e3f; /* Rojo buganvilla */
+            --accent: #d4af37; /* Oro sutil */
+            --text-dark: #1a1a1a;
+            --text-light: #4a4a4a;
+            --bg-light: #fcfcf9;
+            --white: #ffffff;
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        /* Dark Mode */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-light: #121212;
+                --white: #1e1e1e;
+                --text-dark: #f0f0f0;
+                --text-light: #cccccc;
+            }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .logo {
+            font-family: 'Ibarra Real Nova', serif;
+            font-weight: 700;
+        }
+
+        /* Loader */
+        #loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-light);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            transition: opacity 0.5s ease;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid rgba(45, 90, 39, 0.1);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            transition: var(--transition);
+        }
+
+        nav.scrolled {
+            background: var(--white);
+            padding: 15px 5%;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            color: var(--primary);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), 
+                        url('https://images.unsplash.com/photo-1596438611108-31d909995d2c?auto=format&fit=crop&q=80&w=2000') no-repeat center center;
+            background-size: cover;
+            z-index: -1;
+            transform: scale(1.1);
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            font-weight: 300;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 35px;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 2px;
+            transition: var(--transition);
+            border: 1px solid var(--primary);
+        }
+
+        .btn:hover {
+            background: transparent;
+            color: var(--white);
+        }
+
+        /* Sections General */
+        section {
+            padding: 100px 10%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .section-title div {
+            width: 50px;
+            height: 3px;
+            background: var(--accent);
+            margin: 0 auto;
+        }
+
+        /* Context Section */
+        .context-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .context-text p {
+            margin-bottom: 20px;
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+
+        /* Cards Grid */
+        .grid-articles {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card-img {
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .card-body {
+            padding: 30px;
+        }
+
+        .category {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        /* Timeline */
+        .timeline {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 2px;
+            background: var(--accent);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -1px;
+        }
+
+        .item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+        }
+
+        .item::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            right: -10px;
+            background-color: var(--white);
+            border: 4px solid var(--primary);
+            top: 15px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .left { left: 0; }
+        .right { left: 50%; }
+        .right::after { left: -10px; }
+
+        /* Stats */
+        .stats-container {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            background: var(--primary);
+            color: white;
+            padding: 60px 5%;
+            border-radius: 4px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            display: block;
+        }
+
+        /* FAQ */
+        .faq-item {
+            border-bottom: 1px solid #eee;
+            padding: 20px 0;
+            cursor: pointer;
+        }
+
+        .faq-question {
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            color: var(--text-light);
+            margin-top: 10px;
+        }
+
+        /* Gallery */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-auto-rows: 200px;
+            gap: 15px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .wide { grid-column: span 2; }
+        .tall { grid-row: span 2; }
+
+        /* Footer */
+        footer {
+            background: #1a1a1a;
+            color: #888;
+            padding: 80px 10% 40px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+
+        .footer-logo {
+            color: var(--white);
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .footer-links a {
+            color: #888;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .legal-notice {
+            font-size: 0.8rem;
+            border-top: 1px solid #333;
+            padding-top: 30px;
+            text-align: center;
+        }
+
+        /* Back to top */
+        #backToTop {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--primary);
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            z-index: 99;
+            border: none;
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .context-grid { grid-template-columns: 1fr; }
+            .timeline::after { left: 31px; }
+            .item { width: 100%; padding-left: 70px; padding-right: 25px; }
+            .right { left: 0%; }
+            .left::after, .right::after { left: 21px; }
+            .gallery { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: 1fr; }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <div id="loader"><div class="spinner"></div></div>
+
+    <button id="backToTop" aria-label="Volver arriba">↑</button>
+
+    <nav id="navbar">
+        <a href="#" class="logo">AireCaribeColom</a>
+        <div class="nav-links">
+            <a href="#contexto">Contexto</a>
+            <a href="#articulos">Artículos</a>
+            <a href="#historia">Historia</a>
+            <a href="#educacion">Pedagogía</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-bg" id="parallax"></div>
+        <div class="hero-content">
+            <h1>Cultura, Flores y Clima</h1>
+            <p>Un análisis profundo sobre la Feria de las Flores de Medellín: Tradición silletera y los desafíos de la sostenibilidad ambiental en el Valle de Aburrá.</p>
+            <a href="#contexto" class="btn">Explorar Crónica</a>
+        </div>
+    </header>
+
+    <section id="contexto">
+        <div class="context-grid reveal">
+            <div class="context-text">
+                <span class="category">Perspectiva Editorial</span>
+                <h2>Más que una fiesta nacional</h2>
+                <p>La Feria de las Flores no es solo el evento cultural más emblemático de Antioquia; es un termómetro de la biodiversidad colombiana. Desde su origen en 1957, ha servido como escaparate para la riqueza botánica de los corregimientos de Medellín.</p>
+                <p>En el contexto actual, la feria enfrenta el reto de preservar la tradición silletera frente a las variaciones climáticas que afectan los cultivos en Santa Elena, recordándonos la interconexión entre cultura y preservación ambiental.</p>
+            </div>
+            <div class="context-img">
+                <img src="https://images.unsplash.com/photo-1589903308904-1010c2294adc?auto=format&fit=crop&q=80&w=800" alt="Silletero cargando flores en Medellín" style="width:100%; border-radius: 4px; box-shadow: 20px 20px 0 var(--accent);">
+            </div>
+        </div>
+    </section>
+
+    <section id="articulos" style="background: var(--white);">
+        <div class="section-title reveal">
+            <h2>Artículos Destacados</h2>
+            <div></div>
+        </div>
+        <div class="grid-articles">
+            <div class="card reveal">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&q=80&w=600');"></div>
+                <div class="card-body">
+                    <span class="category">Botánica</span>
+                    <h3>Especies endémicas en exhibición</h3>
+                    <p>Un recorrido por las variedades de orquídeas y flores que definen el paisaje antioqueño en esta edición.</p>
+                </div>
+            </div>
+            <div class="card reveal">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1533900298318-6b8da08a523e?auto=format&fit=crop&q=80&w=600');"></div>
+                <div class="card-body">
+                    <span class="category">Sostenibilidad</span>
+                    <h3>El Desfile: Impacto Cero</h3>
+                    <p>Análisis de las medidas implementadas para reducir la huella de carbono durante los eventos masivos de la ciudad.</p>
+                </div>
+            </div>
+            <div class="card reveal">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&q=80&w=600');"></div>
+                <div class="card-body">
+                    <span class="category">Tradición</span>
+                    <h3>Santa Elena: Tierra del Silencio</h3>
+                    <p>Entrevistas con familias silleteras sobre la evolución generacional del oficio y el clima de la montaña.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="historia">
+        <div class="section-title reveal">
+            <h2>Hitos de la Tradición</h2>
+            <div></div>
+        </div>
+        <div class="timeline reveal">
+            <div class="item left">
+                <h3>1957</h3>
+                <p>Primer Desfile de Silleteros con 40 campesinos en el Parque de Bolívar.</p>
+            </div>
+            <div class="item right">
+                <h3>2003</h3>
+                <p>La Feria se consolida como patrimonio cultural de la Nación por su valor inmaterial.</p>
+            </div>
+            <div class="item left">
+                <h3>2015</h3>
+                <p>Inclusión de categorías ambientales para premiar silletas con materiales 100% biodegradables.</p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="stats-container reveal">
+            <div class="stat-item">
+                <span class="stat-number" data-target="500">0</span>
+                <p>Silleteros Participantes</p>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" data-target="80">0</span>
+                <p>Variedades de Flores</p>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" data-target="2">0</span>
+                <p>Millones de Visitantes</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="educacion">
+        <div class="section-title reveal">
+            <h2>Pedagogía del Visitante</h2>
+            <div></div>
+        </div>
+        <div style="max-width: 800px; margin: 0 auto;" class="reveal">
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-question">¿Cómo contribuir al cuidado ambiental durante la Feria? <span>+</span></div>
+                <div class="faq-answer">Utilice el sistema de transporte público (Metro y Metroplús), evite el uso de plásticos de un solo uso y disponga los residuos en los puntos señalizados de economía circular.</div>
+            </div>
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-question">¿Por qué es importante proteger el ecosistema de Santa Elena? <span>+</span></div>
+                <div class="faq-answer">Este corregimiento es un pulmón vital para el Valle de Aburrá y el hogar de la cultura silletera. El turismo responsable garantiza que los suelos sigan siendo fértiles para futuras generaciones.</div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="gallery reveal">
+            <div class="gallery-item wide"><img src="https://images.unsplash.com/photo-1596438611108-31d909995d2c?auto=format&fit=crop&q=80&w=800" alt="Flores Medellín"></div>
+            <div class="gallery-item tall"><img src="https://images.unsplash.com/photo-1466781783364-391eaf54cf22?auto=format&fit=crop&q=80&w=800" alt="Ecosistema Colombiano"></div>
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&q=80&w=800" alt="Páramo"></div>
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&q=80&w=800" alt="Bosque Niebla"></div>
+            <div class="gallery-item wide"><img src="https://images.unsplash.com/photo-1501004318641-739e828a1751?auto=format&fit=crop&q=80&w=800" alt="Detalle Floral"></div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <a href="#" class="footer-logo">AireCaribeColom</a>
+                <p>Plataforma dedicada a la divulgación cultural y ambiental de los eventos más significativos de la región andina y caribeña colombiana.</p>
+            </div>
+            <div class="footer-links">
+                <strong>Navegación</strong>
+                <a href="#contexto">Crónicas</a>
+                <a href="#articulos">Investigaciones</a>
+                <a href="#historia">Archivo Histórico</a>
+            </div>
+            <div class="footer-links">
+                <strong>Legal</strong>
+                <a href="#">Política de Privacidad</a>
+                <a href="#">Términos de Uso</a>
+                <a href="#">Aviso Legal</a>
+            </div>
+        </div>
+        <div class="legal-notice">
+            <p>&copy; 2026 AireCaribeColom. Este sitio web tiene un propósito exclusivamente educativo e informativo. No representa a ninguna entidad gubernamental oficial.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Loader
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('loader');
+            loader.style.opacity = '0';
+            setTimeout(() => loader.style.display = 'none', 500);
+        });
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            const btn = document.getElementById('backToTop');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+                btn.style.display = 'flex';
+            } else {
+                nav.classList.remove('scrolled');
+                btn.style.display = 'none';
+            }
+
+            // Parallax
+            const parallax = document.getElementById('parallax');
+            let offset = window.pageYOffset;
+            parallax.style.transform = `translateY(${offset * 0.5}px) scale(1.1)`;
+        });
+
+        // Reveal Animations
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    if(entry.target.querySelector('.stat-number')) {
+                        animateStats();
+                    }
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Stats Animation
+        function animateStats() {
+            const stats = document.querySelectorAll('.stat-number');
+            stats.forEach(stat => {
+                const target = +stat.getAttribute('data-target');
+                const count = +stat.innerText;
+                const speed = 200;
+                const inc = target / speed;
+
+                if (count < target) {
+                    stat.innerText = Math.ceil(count + inc);
+                    setTimeout(animateStats, 1);
+                } else {
+                    stat.innerText = target + (target > 100 ? '+' : '');
+                }
+            });
+        }
+
+        // FAQ Toggle
+        function toggleFaq(element) {
+            const answer = element.querySelector('.faq-answer');
+            const span = element.querySelector('span');
+            if (answer.style.maxHeight) {
+                answer.style.maxHeight = null;
+                span.innerText = '+';
+            } else {
+                answer.style.maxHeight = answer.scrollHeight + "px";
+                span.innerText = '-';
+            }
+        }
+
+        // Back to top
+        document.getElementById('backToTop').addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
